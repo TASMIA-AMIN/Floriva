@@ -1,0 +1,49 @@
+@model List<ProductVm>
+@{
+    ViewData["Title"] = "Plant collection";
+    var approved = Model.Count(x => x.ApprovalStatus == "Approved" && x.IsActive);
+    var pending = Model.Count(x => x.ApprovalStatus == "Pending");
+    var stock = Model.Sum(x => x.Inventory?.AvailableQuantity ?? 0);
+}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+ <div><span class="eyebrow">FLORIVA NURSERY</span><h1 class="page-title mb-1">Plant collection</h1><p class="text-muted mb-0">Browse and manage your nursery catalogue.</p></div>
+ <a class="btn btn-success btn-lg" asp-action="Create">＋ Add plant</a>
+</div>
+<div class="row g-3 mb-4">
+ <div class="col-md-4"><div class="stat-card"><span>Plant varieties</span><strong>@Model.Count</strong><small>Products in catalogue</small></div></div>
+ <div class="col-md-4"><div class="stat-card"><span>Approved plants</span><strong>@approved</strong><small>Ready for the catalogue</small></div></div>
+ <div class="col-md-4"><div class="stat-card"><span>Total available stock</span><strong>@stock</strong><small>@pending awaiting approval</small></div></div>
+</div>
+@if (TempData["Error"] != null) { <div class="alert alert-warning">@TempData["Error"]</div> }
+<div class="row g-4">
+@foreach (var p in Model) {
+ var img = p.ProductImages.FirstOrDefault()?.ImagePath;
+ var imageUrl = string.IsNullOrWhiteSpace(img) ? null : (img.StartsWith("/images/", StringComparison.OrdinalIgnoreCase) ? img : $"{ViewBag.ApiBaseUrl}{img.TrimStart('/')}");
+ <div class="col-sm-6 col-lg-4 col-xl-3">
+  <article class="plant-card h-100">
+   <div class="plant-photo">
+    @if (!string.IsNullOrWhiteSpace(img)) { <img src="@imageUrl" alt="@p.ProductName" loading="lazy"/> }
+    else { <div class="plant-placeholder">🌿</div> }
+    <span class="approval-pill @(p.ApprovalStatus == "Approved" ? "approved" : p.ApprovalStatus == "Rejected" ? "rejected" : "pending")">@p.ApprovalStatus</span>
+   </div>
+   <div class="p-3">
+    <div class="d-flex justify-content-between gap-2"><h5 class="mb-1">@p.ProductName</h5><strong class="plant-price">৳@p.Price.ToString("N0")</strong></div>
+    <p class="plant-description">@p.Description</p>
+    <div class="d-flex justify-content-between small text-muted mb-3"><span>@(p.Category?.CategoryName ?? $"Category #{p.CategoryId}")</span><span>Stock: @(p.Inventory?.AvailableQuantity ?? 0)</span></div>
+    <div class="d-flex flex-wrap gap-2">
+     <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@p.ProductId">Details</a>
+     <a class="btn btn-sm btn-outline-success" asp-action="Edit" asp-route-id="@p.ProductId">Edit</a>
+     @if (p.ApprovalStatus != "Approved") { <a class="btn btn-sm btn-success" asp-action="Approve" asp-route-id="@p.ProductId">Approve</a> }
+     @if (p.ApprovalStatus != "Rejected") { <a class="btn btn-sm btn-outline-warning" asp-action="Reject" asp-route-id="@p.ProductId">Reject</a> }
+     <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@p.ProductId" onclick="return confirm('Archive this plant?')">Archive</a>
+    </div>
+    <form asp-action="UploadImage" asp-route-id="@p.ProductId" method="post" enctype="multipart/form-data" class="upload-row mt-3">
+     <input type="file" name="file" accept=".jpg,.jpeg,.png,.webp" class="form-control form-control-sm" aria-label="Choose plant image" required/>
+     <button class="btn btn-sm btn-light border mt-2">Upload another image</button>
+    </form>
+   </div>
+  </article>
+ </div>
+}
+</div>
+@if (Model.Count == 0) { <div class="empty-state"><div>🌱</div><h3>Your plant collection is waiting</h3><p>Run the sample-data seeder or add your first plant.</p><a class="btn btn-success" asp-action="Create">Add first plant</a></div> }

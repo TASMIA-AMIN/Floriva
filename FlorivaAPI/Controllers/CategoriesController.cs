@@ -1,0 +1,8 @@
+using Microsoft.AspNetCore.Mvc;using Microsoft.EntityFrameworkCore;using FlorivaDataAccess.Data;using FlorivaDataAccess.Models;using FlorivaBusinessLogic.DTO;
+namespace FlorivaAPI.Controllers;
+[ApiController][Route("api/[controller]")] public class CategoriesController(FlorivaDbContext db):ControllerBase{
+ [HttpGet] public async Task<IActionResult> Get()=>Ok(await db.Categories.OrderBy(x=>x.CategoryName).ToListAsync());
+ [HttpGet("{id:int}")] public async Task<IActionResult> Get(int id){var x=await db.Categories.FindAsync(id);return x is null?NotFound():Ok(x);}
+ [HttpPost] public async Task<IActionResult> Post(CategoryRequest r){if(await db.Categories.AnyAsync(x=>x.CategoryName==r.CategoryName.Trim()))return Conflict("Category already exists.");var x=new Category{CategoryName=r.CategoryName.Trim(),Description=r.Description};db.Categories.Add(x);await db.SaveChangesAsync();return CreatedAtAction(nameof(Get),new{id=x.CategoryId},x);}
+ [HttpPut("{id:int}")] public async Task<IActionResult> Put(int id,CategoryRequest r){var x=await db.Categories.FindAsync(id);if(x is null)return NotFound();if(await db.Categories.AnyAsync(c=>c.CategoryName==r.CategoryName.Trim()&&c.CategoryId!=id))return Conflict("Category already exists.");x.CategoryName=r.CategoryName.Trim();x.Description=r.Description;await db.SaveChangesAsync();return NoContent();}
+ [HttpDelete("{id:int}")] public async Task<IActionResult> Delete(int id){var x=await db.Categories.FindAsync(id);if(x is null)return NotFound();if(await db.Products.AnyAsync(p=>p.CategoryId==id))return Conflict("Move or remove products in this category first.");db.Categories.Remove(x);await db.SaveChangesAsync();return NoContent();}}

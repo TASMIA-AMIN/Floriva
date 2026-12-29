@@ -1,0 +1,15 @@
+@{ ViewData["Title"] = "Dashboard"; }
+<section class="hero p-4 p-lg-5 rounded-4 text-white mb-4">
+ <span class="badge bg-light text-success mb-3">MEMBER 2 WORKSPACE</span>
+ <h1 class="display-5 fw-bold">Grow a beautiful nursery.</h1>
+ <p class="lead mb-4">A single workspace for plant products, categories, stock movement and customer feedback.</p>
+ <a class="btn btn-light text-success fw-semibold" asp-controller="Products" asp-action="Index">Explore plant collection →</a>
+</section>
+<div class="d-flex justify-content-between align-items-end mb-3"><div><span class="eyebrow">MANAGEMENT TOOLS</span><h2 class="h3 mb-0">Your workspace</h2></div><span class="text-muted small">Floriva · Product operations</span></div>
+<div class="row g-3">
+ <div class="col-md-6 col-xl-3"><a class="module-card" asp-controller="Products" asp-action="Index"><div class="module-icon">🌿</div><h4>Plant products</h4><p>View, add, update, approve and manage plant images.</p><span class="module-link">Open products →</span></a></div>
+ <div class="col-md-6 col-xl-3"><a class="module-card" asp-controller="Categories" asp-action="Index"><div class="module-icon">🪴</div><h4>Categories</h4><p>Organise plants into useful nursery collections.</p><span class="module-link">Manage categories →</span></a></div>
+ <div class="col-md-6 col-xl-3"><a class="module-card" asp-controller="Inventory" asp-action="Index"><div class="module-icon">📦</div><h4>Inventory</h4><p>Monitor available stock and record adjustments.</p><span class="module-link">Open inventory →</span></a></div>
+ <div class="col-md-6 col-xl-3"><a class="module-card" asp-controller="Reviews" asp-action="Index"><div class="module-icon">⭐</div><h4>Reviews</h4><p>Manage feedback for products and gardening services.</p><span class="module-link">View reviews →</span></a></div>
+</div>
+

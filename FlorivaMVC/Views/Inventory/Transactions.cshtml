@@ -1,0 +1,2 @@
+@model List<TransactionVm>
+<h2>Stock transaction history</h2><div class="card p-3 table-responsive"><table class="table"><thead><tr><th>Date</th><th>Product</th><th>Type</th><th>Quantity</th><th>Remarks</th></tr></thead><tbody>@foreach(var t in Model){<tr><td>@t.TransactionDate.ToLocalTime().ToString("g")</td><td>@t.Product?.ProductName</td><td>@t.TransactionType</td><td>@t.Quantity</td><td>@t.Remarks</td></tr>}</tbody></table></div>
