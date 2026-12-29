@@ -1,0 +1,73 @@
+﻿@model List<ServiceBookingViewModel>
+
+<h1>My Bookings</h1>
+<hr />
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info">@TempData["Message"]</div>
+}
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@if (Model.Count == 0)
+{
+    <p>You have no booking yet.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Service</th>
+                <th>Nursery</th>
+                <th>Booking Date</th>
+                <th>Address</th>
+                <th>Garden Image</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Options</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.BookingId</td>
+                    <td>@item.ServiceName</td>
+                    <td>@item.NurseryName</td>
+                    <td>@item.BookingDate.ToString("dd MMM yyyy")</td>
+                    <td>@item.Address</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.GardenImage))
+                        {
+                            <a href="@item.GardenImage" target="_blank"><img src="@item.GardenImage" alt="Image" width="80" /></a>
+                        }
+                    </td>
+                    <td>@item.TotalAmount</td>
+                    <td>@item.BookingStatus</td>
+                    <td>
+                        <div class="d-flex gap-1">
+                            @if (item.BookingStatus == "Pending")
+                            {
+                                <a asp-controller="Booking" asp-action="Edit" asp-route-id="@item.BookingId" class="btn btn-info btn-sm">Edit</a>
+                                <form asp-controller="Booking" asp-action="Cancel" asp-route-id="@item.BookingId" method="post">
+                                    <button type="submit" class="btn btn-warning btn-sm" onclick="return confirm('Are you sure to cancel booking?')">Cancel</button>
+                                </form>
+                            }
+                            @if (item.BookingStatus == "Cancelled")
+                            {
+                                <form asp-controller="Booking" asp-action="Delete" asp-route-id="@item.BookingId" method="post">
+                                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure to delete booking?')">Delete</button>
+                                </form>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,8 @@
+Project  : Floriva
+Approach : Code First 
+
+1. Migration create:
+   Add-Migration InitialCreate -Project FlorivaDataAccess -StartupProject FlorivaAPI
+
+2. Database create or update:
+   Update-Database -Project FlorivaDataAccess -StartupProject FlorivaAPI
