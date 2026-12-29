@@ -1,0 +1,36 @@
+﻿@model ServiceBookingViewModel
+@{
+    var service = (GardeningServiceViewModel)ViewBag.Service;
+}
+
+<h1>Book Service</h1>
+<hr />
+
+<h4>@service.ServiceName</h4>
+<p>Nursery: @service.NurseryName | Price: @service.Price</p>
+
+<form method="post" asp-action="Create" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="GardeningServiceId" />
+    <div class="form-group mb-3">
+        <label asp-for="BookingDate"></label>
+        <input asp-for="BookingDate" type="date" class="form-control" />
+        <span asp-validation-for="BookingDate" class="text-danger"></span>
+    </div>
+    <div class="form-group mb-3">
+        <label asp-for="Address"></label>
+        <input asp-for="Address" class="form-control" />
+        <span asp-validation-for="Address" class="text-danger"></span>
+    </div>
+    <div class="form-group mb-3">
+        <label asp-for="ImageFile"></label>
+        <input asp-for="ImageFile" type="file" accept=".jpg,.jpeg,.png" class="form-control" />
+        <span asp-validation-for="ImageFile" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-controller="GardeningService" asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
