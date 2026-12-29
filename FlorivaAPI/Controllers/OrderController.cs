@@ -79,7 +79,7 @@ namespace FlorivaAPI.Controllers
 
         [HttpPut("Nursery/{nurseryId}/UpdateStatus/{orderId}")]
         public IActionResult UpdateOrderStatus(
-            int nurseryId, int orderId, OrderStatus status)
+            int nurseryId, int orderId, [FromBody] OrderStatus status)
         {
             try
             {
@@ -102,7 +102,7 @@ namespace FlorivaAPI.Controllers
 
         [HttpPut("Admin/UpdateStatus/{orderId}")]
         public IActionResult AdminUpdateOrderStatus(
-            int orderId, OrderStatus status)
+            int orderId, [FromBody] OrderStatus status)
         {
             try
             {

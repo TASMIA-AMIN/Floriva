@@ -41,7 +41,7 @@ namespace FlorivaAPI.Controllers
 
         [HttpPut("{userId}/items/{cartItemId}")]
         public IActionResult UpdateCartItem(
-            int userId, int cartItemId, int quantity)
+            int userId, int cartItemId, [FromBody]int quantity)
         {
             try
             {

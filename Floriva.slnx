@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="FlorivaAPI/FlorivaAPI.csproj" />
+  <Project Path="FlorivaBusinessLogic/FlorivaBusinessLogic.csproj" />
+  <Project Path="FlorivaDataAccess/FlorivaDataAccess.csproj" />
+  <Project Path="FlorivaMVC/FlorivaMVC.csproj" />
+</Solution>
